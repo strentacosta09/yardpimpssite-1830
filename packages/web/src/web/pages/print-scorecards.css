@@ -1,0 +1,153 @@
+.paper-preview {
+  overflow-x: auto;
+}
+.paper-scorecard {
+  box-sizing: border-box;
+  width: 7.65in;
+  max-width: 100%;
+  margin: 0 auto 1.25rem;
+  padding: 12px;
+  background: white;
+  color: #121212;
+  font:
+    10pt/1.15 Arial,
+    sans-serif;
+}
+.paper-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: end;
+  padding-bottom: 7px;
+}
+.paper-heading strong {
+  font-size: 15pt;
+}
+.paper-heading span {
+  font-size: 8.5pt;
+}
+.paper-course {
+  text-align: right;
+  font-weight: bold;
+}
+.paper-grid {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.paper-grid th,
+.paper-grid td {
+  border: 1px solid #383838;
+  padding: 3px 5px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.paper-grid th:first-child {
+  text-align: left;
+}
+.paper-grid .paper-name-col {
+  width: 22%;
+}
+.paper-grid .paper-hcp-col {
+  width: 7%;
+}
+.paper-grid .paper-total-col {
+  width: 8%;
+}
+.paper-grid thead,
+.paper-team,
+.paper-points {
+  background: #e3e8ec;
+}
+.paper-team th,
+.paper-team td {
+  border-top: 2px solid #161616;
+}
+.paper-write {
+  height: 25px;
+}
+.paper-spot {
+  background: #f4edd9;
+  height: 32pt;
+}
+.paper-spot small {
+  display: block;
+  font-size: 7.5pt;
+  font-weight: normal;
+}
+.paper-spot-hole {
+  position: relative;
+}
+.paper-spot-hole svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: #383838;
+}
+.paper-bonus td {
+  text-align: left;
+  padding-block: 6px;
+}
+.paper-note {
+  padding-top: 6px;
+  font-size: 8pt;
+  line-height: 1.3;
+}
+@media screen and (max-width: 760px) {
+  .paper-scorecard {
+    min-width: 660px;
+  }
+}
+@page scorecard {
+  size: letter portrait;
+  margin: 0.4in;
+}
+@media print {
+  body:has(.print-book) #root > :not(:has(.print-book)) {
+    display: none !important;
+  }
+  body:has(.print-book) #root > :has(.print-book) {
+    min-height: 0;
+  }
+  .print-book {
+    padding: 0 !important;
+    margin: 0 !important;
+    page: scorecard;
+  }
+  .paper-preview {
+    overflow: visible;
+  }
+  .paper-scorecard {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    break-inside: avoid;
+  }
+  .paper-scorecard + .paper-scorecard {
+    break-before: page;
+  }
+  .paper-grid th,
+  .paper-grid td {
+    border-color: #383838 !important;
+    padding-block: 1.25pt;
+  }
+  /* Keep both teams and the footer above the 5.5-inch fold on Letter paper. */
+  .paper-write {
+    height: 15pt;
+  }
+  .paper-bonus td {
+    padding-block: 2pt;
+  }
+  .paper-scorecard {
+    print-color-adjust: exact;
+  }
+  .paper-grid thead,
+  .paper-scorecard .paper-team,
+  .paper-scorecard .paper-points {
+    background: #e3e8ec !important;
+  }
+  .paper-scorecard .paper-spot {
+    background: #f4edd9 !important;
+  }
+}
